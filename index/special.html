@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>今日小确幸 - 互动专题</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+<body>
+<header><div class="container"><div class="navbar"><div class="logo"><i class="fas fa-leaf"></i><span>生活切片</span></div><ul class="nav-links"><li><a href="index.html">首页</a></li><li><a href="category.html">分类精选</a></li><li><a href="blog.html">日志</a></li><li><a href="special.html" class="active">小确幸</a></li><li><a href="about.html">关于</a></li><li><a href="contact.html">留言</a></li></ul></div></div></header>
+<div class="container"><div class="section-title">✨ 收集今日小确幸 ✨</div>
+<div class="grid-2cols">
+    <div class="card" style="text-align:center;"><i class="fas fa-hand-sparkles" style="font-size:2.2rem;"></i><h3>随机治愈语录</h3><div id="quoteBox" style="background:#f9efe3; border-radius:28px; padding:20px; margin:16px 0;">点击按钮收获温柔</div><button id="quoteBtn" class="btn-primary">🌼 给我一句</button></div>
+    <div class="card" style="text-align:center;"><i class="fas fa-heart"></i><h3>生活点赞墙</h3><p>为今天的美好时刻点赞</p><div style="font-size:2rem; font-weight:bold;" id="globalLikeCount">0</div><button id="globalLikeBtn" class="btn-primary">❤️ 点赞生活</button></div>
+    <div class="card" style="text-align:center;"><i class="fas fa-chalkboard-user"></i><h3>今日挑战</h3><p id="challengeText">拍一张天空的照片</p><button id="newChallenge" class="btn-outline">换一个挑战</button></div>
+</div></div>
+<footer><div class="container"><p>© 2025 生活切片</p></div></footer>
+<div id="goTopBtn" class="go-top"><i class="fas fa-arrow-up"></i></div>
+<script src="js/main.js"></script>
+<script>
+    const quotes = ["生活明朗，万物可爱", "慢慢来，会好的", "你本身就是温柔本身", "今天也要好好吃饭", "抬头看看云，它们在为你停留"];
+    document.getElementById('quoteBtn').onclick = () => {
+        let rand = quotes[Math.floor(Math.random()*quotes.length)];
+        document.getElementById('quoteBox').innerHTML = rand;
+    };
+    let globalLikes = localStorage.getItem('globalLifeLikes') ? parseInt(localStorage.getItem('globalLifeLikes')) : 0;
+    document.getElementById('globalLikeCount').innerText = globalLikes;
+    document.getElementById('globalLikeBtn').onclick = () => {
+        globalLikes++;
+        localStorage.setItem('globalLifeLikes', globalLikes);
+        document.getElementById('globalLikeCount').innerText = globalLikes;
+    };
+    const challenges = ["拍一张天空的照片", "给朋友发一句谢谢", "喝一大杯水", "写下今天的三个感激", "听一首老歌"];
+    document.getElementById('challengeText').innerText = challenges[0];
+    document.getElementById('newChallenge').onclick = () => {
+        let c = challenges[Math.floor(Math.random()*challenges.length)];
+        document.getElementById('challengeText').innerText = c;
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>户外散步 - 生活切片</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+<body>
+<header><div class="container"><div class="navbar"><div class="logo"><i class="fas fa-leaf"></i><span>生活切片</span></div><ul class="nav-links"><li><a href="index.html">首页</a></li><li><a href="category.html">分类精选</a></li><li><a href="blog.html">日志</a></li><li><a href="special.html">小确幸</a></li><li><a href="about.html">关于</a></li><li><a href="contact.html">留言</a></li></ul></div></div></header>
+<div class="container" style="max-width: 800px; margin: 40px auto;">
+    <h1>🌿 阳光下的并肩同行</h1>
+    <div style="color:#a07e5c; margin: 16px 0;"><i class="far fa-calendar-alt"></i> 2026.03.06 &nbsp;|&nbsp; <i class="far fa-clock"></i>上午9:30 </div>
+    <img src="2-2.jpg" style="width:100%;height:500px; border-radius: 32px; margin: 16px 0;">
+    <p>阳光把我们的影子，印在铺满落叶的路上。</p>
+    <p>一起举着伞，踩着细碎的光斑往前走，连风都带着温柔的气息。</p>
+    <p>不用刻意说什么，并肩的陪伴，就是最治愈的小确幸。</p>
+    <div style="background:#fcf6ef; border-radius: 28px; padding: 20px; margin: 32px 0; text-align: center;">
+        <p>❤️ 如果这篇分享吸引了你，请点个赞吧</p>
+        <button id="likeBtn" class="btn-primary">👍 点赞 (<span id="likeCount">0</span>)</button>
+    </div>
+    <a href="index.html" class="btn-outline">← 返回首页</a>
+</div>
+<footer><div class="container"><p>© 2026 生活切片</p></div></footer>
+<div id="goTopBtn" class="go-top"><i class="fas fa-arrow-up"></i></div>
+<script src="js/main.js"></script>
+<script>
+    let likeNum = localStorage.getItem('postLike1') ? parseInt(localStorage.getItem('postLike1')) : 0;
+    document.getElementById('likeCount').innerText = likeNum;
+    document.getElementById('likeBtn').onclick = () => {
+        likeNum++;
+        localStorage.setItem('postLike1', likeNum);
+        document.getElementById('likeCount').innerText = likeNum;
+        alert('谢谢你的点赞❤️');
+    };
+</script>
+</body>
+</html>
